@@ -4,6 +4,7 @@
  * redeploys the site from GitHub about a minute later.
  */
 import { validateMenu, slugify } from '../shared/menu-core.mjs';
+import { setupOrders } from './orders.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'jk-admin';                 /* password kept for this browser tab only */
@@ -45,9 +46,22 @@ async function api(path, options = {}) {
   return data;
 }
 
+/* ---------- tabs: Orders and Menu ---------- */
+const TAB = 'jk-admin-tab';
+const orders = setupOrders({ api, box: $('orders'), badge: $('newcount'), kitchen: () => menu });
+function showTab(name) {
+  sessionStorage.setItem(TAB, name);
+  $('orders').hidden = name !== 'orders';
+  $('editor').hidden = $('savebar').hidden = name !== 'menu';
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === name)));
+  if (name === 'orders') orders.show();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
 /* ---------- login ---------- */
 function showLogin(message) {
-  $('editor').hidden = $('savebar').hidden = $('logout').hidden = true;
+  orders.stop();
+  $('editor').hidden = $('savebar').hidden = $('logout').hidden = $('tabs').hidden = $('orders').hidden = true;
   $('login').hidden = false;
   $('loginmsg').textContent = message || '';
   $('password').focus();
@@ -66,9 +80,10 @@ async function start() {
   }
   sessionStorage.setItem(KEY, password);
   $('login').hidden = true;
-  $('editor').hidden = $('savebar').hidden = $('logout').hidden = false;
+  $('logout').hidden = $('tabs').hidden = false;
   dirty = false;
   render();
+  showTab(sessionStorage.getItem(TAB) === 'menu' ? 'menu' : 'orders');
   setStatus(canPublish ? 'No changes yet.' : 'You can look around, but publishing is not set up yet (GITHUB_TOKEN secret).', canPublish ? '' : 'bad');
 }
 

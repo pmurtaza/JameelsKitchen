@@ -1,0 +1,11 @@
+# Cloudflare Pages settings for the jameels-kitchen project.
+# The site itself needs no build; this file only tells Cloudflare which
+# storage the functions in functions/api/ may use.
+name = "jameels-kitchen"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Orders sent from the site are kept here for 30 days (see functions/api/order.js).
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "24fd5c1504b247c19aea858e60fb185c"
