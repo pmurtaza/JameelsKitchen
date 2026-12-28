@@ -11,6 +11,7 @@ site: no build step, no dependencies. Open the files and edit them.
 | `index.html` | Page shell and the badge logo |
 | `styles.css` | Look of the page (cream background, green badge, coloured cards) |
 | `app.js` | Draws the page from `menu.js` |
+| `credits.html` | Photo credits page, filled from `menu.js` |
 | `media/` | Photos and videos, one per category |
 | `serve.js` | Small local preview server |
 
@@ -28,7 +29,7 @@ Then open http://127.0.0.1:8094 (pass another port as an argument if needed).
 - **Change a price**: edit the `price` number of the dish.
 - **Add or remove a dish**: add or delete a `{ name: '...', price: 00 }` line.
 - **Add a photo**: save it in `media/`, set the category's `photo` and `alt`.
-  If the photo is not your own, fill in `credit` so it is listed in the footer.
+  If the photo is not your own, fill in `credit`; it is listed on `credits.html`, linked from the footer.
 - **Add a video**: save it in `media/`, set the category's `video`. The video
   replaces the photo in that card; the photo is used as its still frame.
 - **Contact details / ordering**: fill in the `contact` block at the top. With

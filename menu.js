@@ -13,7 +13,7 @@
  *           the photo then becomes the still shown before the video plays)
  *   alt:    one line describing the photo or video, for screen readers
  *   credit: { text: 'Photo: Name / Source (licence)', url: 'https://...' }
- *           only needed for photos that are not your own
+ *           only needed for photos that are not your own; listed on credits.html
  * Leave photo and video as '' and the card simply shows no picture.
  */
 window.KITCHEN = {

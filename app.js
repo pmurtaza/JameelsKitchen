@@ -224,24 +224,12 @@
     refreshCart();
   }
 
-  /* ---- photo credits ---- */
+  /* ---- photo credits: the list itself is on credits.html; the menu only links to it ---- */
   if (credits.length) {
     var box = document.getElementById('credits');
-    box.appendChild(el('p', 'credits-title', 'Photos are for illustration and are not of our own dishes. Credits:'));
-    var ul = el('ul');
-    credits.forEach(function (c) {
-      var li = el('li', null, c.title + ': ');
-      if (c.credit.url) {
-        var a = el('a', null, c.credit.text);
-        a.href = c.credit.url;
-        a.rel = 'noopener';
-        li.appendChild(a);
-      } else {
-        li.appendChild(document.createTextNode(c.credit.text));
-      }
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
+    var more = el('a', null, 'Photo credits');
+    more.href = 'credits.html';
+    box.appendChild(more);
     box.hidden = false;
   }
 })();

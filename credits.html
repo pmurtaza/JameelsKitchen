@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo credits · Jameel's Kitchen</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .credit-page { max-width: 640px; margin: 0 auto; padding: 28px 18px 40px; }
+  .credit-page h1 { font-size: 24px; color: var(--green); margin: 0 0 14px; }
+  .credit-page ul { padding-left: 20px; }
+  .credit-page li { margin: 8px 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main class="credit-page">
+  <p><a href="./">&larr; Back to the menu</a></p>
+  <h1>Photo credits</h1>
+  <ul id="list"></ul>
+</main>
+<script src="menu.js"></script>
+<script>
+  /* Lists the credit of every category photo set in menu.js */
+  (function () {
+    var list = document.getElementById('list');
+    window.KITCHEN.categories.forEach(function (cat) {
+      if (!cat.photo || !cat.credit) return;
+      var li = document.createElement('li');
+      li.appendChild(document.createTextNode(cat.title + ': '));
+      var a = document.createElement(cat.credit.url ? 'a' : 'span');
+      a.textContent = cat.credit.text;
+      if (cat.credit.url) { a.href = cat.credit.url; a.rel = 'noopener'; }
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  })();
+</script>
+</body>
+</html>
