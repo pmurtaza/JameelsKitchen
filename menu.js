@@ -23,7 +23,8 @@ window.KITCHEN = {
 
   /* Contact details: shown in the header. Empty fields are simply not shown.
      whatsapp: digits only with country code, e.g. '919800000000'.
-     orderButton: true shows an "Order on WhatsApp" button (needs whatsapp). */
+     orderButton: true turns on ordering (needs whatsapp): customers add dishes to
+     a cart and send the order as a ready-written WhatsApp message. */
   contact: {
     owner: '',
     whatsapp: '919619446733',

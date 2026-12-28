@@ -44,6 +44,23 @@
 <main id="menu" class="menu"></main>
 <p id="empty" class="empty" hidden>No dishes match. Try another word or clear the filter.</p>
 
+<div id="cartbar" class="cartbar" hidden>
+  <span id="cartsum" class="cartsum"></span>
+  <button type="button" id="cartopen" class="cart-view">View order</button>
+</div>
+
+<dialog id="cart" class="cart" aria-labelledby="carttitle">
+  <div class="cart-head">
+    <h2 id="carttitle">Your order</h2>
+    <button type="button" id="cartclose" class="cart-x" aria-label="Close">&times;</button>
+  </div>
+  <ul id="cartlines" class="cart-lines"></ul>
+  <p class="cart-total"><span>Total</span><strong id="carttotal"></strong></p>
+  <a id="cartsend" class="order-btn cart-send" target="_blank" rel="noopener">Send order on WhatsApp</a>
+  <p class="cart-hint">This opens WhatsApp with your order written out. Press send there to place it.</p>
+  <button type="button" id="cartclear" class="cart-clear">Clear order</button>
+</dialog>
+
 <noscript><p class="noscript">This menu needs JavaScript to display.</p></noscript>
 
 <footer class="foot">

@@ -25,15 +25,7 @@
     p.appendChild(tel);
     contact.appendChild(p);
     if (c.orderButton) {
-      var btn = el('a', 'order-btn', 'Order on WhatsApp');
-      btn.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello, I would like to order from ' + K.name + '.');
-      btn.target = '_blank';
-      btn.rel = 'noopener';
-      contact.appendChild(btn);
-      var sticky = btn.cloneNode(true);
-      sticky.className = 'order-btn order-sticky';
-      document.body.appendChild(sticky);
-      document.body.classList.add('has-sticky');
+      contact.appendChild(el('p', 'how', 'Tap + on the dishes you want, then send your order on WhatsApp.'));
     }
   }
   if (contact.children.length) contact.hidden = false;
@@ -43,6 +35,36 @@
   var jump = document.getElementById('jump');
   var credits = [];
   var groups = [];
+  var ordering = !!(wa && c.orderButton);
+  var steppers = [];   /* every − qty + control on the page, so they can be refreshed together */
+  var byName = {};     /* dish name -> { item, category } */
+
+  /* ---- cart: { dish name: quantity }, kept in this browser between visits ---- */
+  var STORE = 'jk-cart';
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { cart = {}; }
+
+  function setQty(name, q) {
+    if (q > 0) cart[name] = Math.min(q, 99); else delete cart[name];
+    try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) { /* private mode: cart lasts for this visit */ }
+    refreshCart();
+  }
+
+  function stepper(name) {
+    var box = el('span', 'qty');
+    var minus = el('button', 'qty-btn', '\u2212');
+    var num = el('span', 'qty-num');
+    var plus = el('button', 'qty-btn qty-plus', '+');
+    minus.type = plus.type = 'button';
+    minus.setAttribute('aria-label', 'Remove one ' + name);
+    plus.setAttribute('aria-label', 'Add one ' + name);
+    num.setAttribute('aria-live', 'polite');
+    minus.addEventListener('click', function () { setQty(name, (cart[name] || 0) - 1); });
+    plus.addEventListener('click', function () { setQty(name, (cart[name] || 0) + 1); });
+    box.appendChild(minus); box.appendChild(num); box.appendChild(plus);
+    steppers.push({ name: name, box: box, minus: minus, num: num });
+    return box;
+  }
 
   K.categories.forEach(function (cat) {
     var link = el('a', null, cat.title);
@@ -105,6 +127,8 @@
       li.appendChild(name);
       li.appendChild(el('span', 'dots'));
       li.appendChild(price);
+      byName[it.name] = it;
+      if (ordering) li.appendChild(stepper(it.name));
       list.appendChild(li);
     });
     card.appendChild(list);
@@ -145,6 +169,60 @@
       apply();
     });
   });
+
+  /* ---- cart bar, order sheet and the WhatsApp message ---- */
+  var bar = document.getElementById('cartbar');
+  var sheet = document.getElementById('cart');
+  var lines = document.getElementById('cartlines');
+  var send = document.getElementById('cartsend');
+
+  function refreshCart() {
+    var count = 0, total = 0, msg = [];
+    Object.keys(cart).forEach(function (n) { if (!byName[n]) delete cart[n]; });   /* dish no longer on the menu */
+
+    steppers.forEach(function (s) {
+      var q = cart[s.name] || 0;
+      s.num.textContent = q || '';
+      s.minus.hidden = s.num.hidden = !q;
+      s.box.classList.toggle('on', !!q);
+    });
+
+    lines.textContent = '';
+    K.categories.forEach(function (cat) {
+      cat.items.forEach(function (it) {
+        var q = cart[it.name];
+        if (!q) return;
+        var label = it.name + (it.note ? ' (' + it.note + ')' : '') + (it.priceNote ? ' (' + it.priceNote + ')' : '');
+        count += q; total += q * it.price;
+        msg.push(q + ' x ' + label + ' - ' + K.currency + (q * it.price));
+        var li = el('li', 'cart-line');
+        li.appendChild(el('span', 'cart-name', label));
+        var st = stepper(it.name);
+        steppers.pop();                       /* sheet steppers are rebuilt each time, not tracked */
+        st.classList.add('on');
+        st.querySelector('.qty-num').textContent = q;
+        li.appendChild(st);
+        li.appendChild(el('span', 'cart-amt', K.currency + (q * it.price)));
+        lines.appendChild(li);
+      });
+    });
+
+    document.getElementById('cartsum').textContent = count + (count === 1 ? ' item' : ' items') + ' \u00b7 ' + K.currency + total;
+    document.getElementById('carttotal').textContent = K.currency + total;
+    send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(
+      'Hello, I would like to order from ' + K.name + ':\n\n' + msg.join('\n') + '\n\nTotal: ' + K.currency + total);
+    bar.hidden = !count;
+    document.body.classList.toggle('has-cart', !!count);
+    if (!count && sheet.open) sheet.close();
+  }
+
+  if (ordering) {
+    document.getElementById('cartopen').addEventListener('click', function () { sheet.showModal(); });
+    document.getElementById('cartclose').addEventListener('click', function () { sheet.close(); });
+    document.getElementById('cartclear').addEventListener('click', function () { cart = {}; setQty('', 0); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });   /* tap outside */
+    refreshCart();
+  }
 
   /* ---- photo credits ---- */
   if (credits.length) {

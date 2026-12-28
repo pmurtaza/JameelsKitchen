@@ -31,7 +31,8 @@ Then open http://127.0.0.1:8094 (pass another port as an argument if needed).
   If the photo is not your own, fill in `credit` so it is listed in the footer.
 - **Add a video**: save it in `media/`, set the category's `video`. The video
   replaces the photo in that card; the photo is used as its still frame.
-- **Contact details / WhatsApp button**: fill in the `contact` block at the top.
-  Nothing is shown while those fields are empty.
+- **Contact details / ordering**: fill in the `contact` block at the top. With
+  `orderButton: true` customers add dishes to a cart and send the order as a
+  WhatsApp message to that number. The cart is kept in the visitor's browser only.
 
 The script font (Kaushan Script) and body font (Nunito) load from Google Fonts.
