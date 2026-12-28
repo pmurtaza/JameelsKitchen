@@ -12,6 +12,7 @@ site: no build step, no dependencies. Open the files and edit them.
 | `styles.css` | Look of the page (cream background, green badge, coloured cards) |
 | `app.js` | Draws the page from `menu.js` |
 | `credits.html` | Photo credits page, filled from `menu.js` |
+| `og.png`, `apple-touch-icon.png` | Link-preview image (WhatsApp shares) and home-screen icon |
 | `media/` | Photos and videos, one per category |
 | `serve.js` | Small local preview server |
 

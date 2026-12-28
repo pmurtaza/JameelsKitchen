@@ -69,6 +69,7 @@
   K.categories.forEach(function (cat) {
     var link = el('a', null, cat.title);
     link.href = '#' + cat.id;
+    link.style.setProperty('--c', cat.colour);
     jump.appendChild(link);
     var rows = [];
 
@@ -100,9 +101,13 @@
       if (cat.credit && cat.photo) credits.push({ title: cat.title, credit: cat.credit });
     }
 
-    var h = el('h2', 'brush');
+    var head = el('div', 'card-head');
+    var h = el('h2', 'brush' + (cat.title.length > 14 ? ' long' : ''));
     h.appendChild(el('span', null, cat.title));
-    card.appendChild(h);
+    var count = el('span', 'count');
+    head.appendChild(h);
+    head.appendChild(count);
+    card.appendChild(head);
 
     var list = el('ul', 'items');
     cat.items.forEach(function (it) {
@@ -133,7 +138,7 @@
     });
     card.appendChild(list);
     menu.appendChild(card);
-    groups.push({ card: card, link: link, rows: rows, title: cat.title.toLowerCase() });
+    groups.push({ card: card, link: link, rows: rows, count: count, title: cat.title.toLowerCase() });
   });
 
   /* ---- search box and veg / non-veg filters ---- */
@@ -156,12 +161,33 @@
       });
       g.card.hidden = !shown;
       g.link.hidden = !shown;
+      g.count.textContent = shown + (shown === 1 ? ' dish' : ' dishes');
       if (shown) any = true;
     });
     empty.hidden = any;
   }
 
   search.addEventListener('input', apply);
+  apply();
+
+  /* ---- highlight the category chip of the card being read ---- */
+  function setActive(g) {
+    groups.forEach(function (x) { x.link.classList.toggle('active', x === g); });
+    var l = g.link, left = l.offsetLeft - (jump.clientWidth - l.offsetWidth) / 2;
+    if (jump.scrollWidth > jump.clientWidth) jump.scrollTo({ left: left });
+  }
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function () {
+      var line = document.querySelector('.bar').offsetHeight + 40, best = null;
+      groups.forEach(function (g) {
+        if (g.card.hidden) return;
+        if (g.card.getBoundingClientRect().top <= line) best = g;
+      });
+      best = best || groups.filter(function (g) { return !g.card.hidden; })[0];
+      if (best && !best.link.classList.contains('active')) setActive(best);
+    }, { rootMargin: '-120px 0px -55% 0px', threshold: [0, 1] });
+    groups.forEach(function (g) { spy.observe(g.card); });
+  }
   filterBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-filter');
@@ -211,6 +237,9 @@
     document.getElementById('carttotal').textContent = K.currency + total;
     send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(
       'Hello, I would like to order from ' + K.name + ':\n\n' + msg.join('\n') + '\n\nTotal: ' + K.currency + total);
+    if (count && !bar.hidden) {            /* small pulse when the order changes */
+      bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump');
+    }
     bar.hidden = !count;
     document.body.classList.toggle('has-cart', !!count);
     if (!count && sheet.open) sheet.close();

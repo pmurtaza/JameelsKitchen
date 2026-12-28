@@ -6,7 +6,18 @@
 <title>Jameel's Kitchen · Menu</title>
 <meta name="description" content="Menu of Jameel's Kitchen, a home kitchen in Mumbra: parathas, sandwiches, pav and burgers, samosa, snacks and more.">
 <meta name="theme-color" content="#0f4d2e">
+<!-- preview card shown when the link is shared on WhatsApp and other apps -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jameel's Kitchen">
+<meta property="og:title" content="Jameel's Kitchen · Menu">
+<meta property="og:description" content="Home kitchen in Mumbra. See the menu and send your order on WhatsApp.">
+<meta property="og:url" content="https://jameels-kitchen.pages.dev/">
+<meta property="og:image" content="https://jameels-kitchen.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -31,7 +42,7 @@
 
 <div class="bar">
   <div class="tools">
-    <input type="search" id="search" class="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off" enterkeyhint="search">
+    <input type="search" id="search" class="search" placeholder="Search" aria-label="Search dishes" autocomplete="off" enterkeyhint="search">
     <div class="filters" role="group" aria-label="Filter dishes">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="veg" aria-pressed="false"><span class="mark veg" aria-hidden="true"></span>Veg</button>
@@ -64,6 +75,7 @@
 <noscript><p class="noscript">This menu needs JavaScript to display.</p></noscript>
 
 <footer class="foot">
+  <p class="foot-name">Jameel's Kitchen</p>
   <p>All prices in rupees (₹).</p>
   <div id="credits" class="credits" hidden></div>
 </footer>
