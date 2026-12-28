@@ -124,6 +124,7 @@
         name.appendChild(document.createTextNode(' '));
         name.appendChild(el('small', null, '(' + it.note + ')'));
       }
+      if (it.shelfLife) name.appendChild(el('small', 'shelf', 'Shelf life: ' + it.shelfLife));
       var price = el('span', 'price', K.currency + it.price);
       if (it.priceNote) {
         price.appendChild(document.createTextNode(' '));
@@ -300,7 +301,8 @@
     if (name) text.push('Name: ' + name);
     if (addr) text.push('Address: ' + addr);
     text.push('');
-    if (upi) text.push('Payment: UPI to ' + upi + '. I will send the payment screenshot here.');
+    if (upi) text.push('Payment: in advance by UPI to ' + upi + '. I will send the payment screenshot here.');
+    text.push('Please confirm if you can take this order.');
     text.push('I accept the terms and conditions (orders are non-refundable): ' + new URL('terms.html', location.href).href);
     send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text.join('\n'));
 

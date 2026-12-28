@@ -15,6 +15,7 @@ sends the order on WhatsApp and an admin panel for editing the menu.
 | `menu.js` | **All content**: categories, dishes, prices, contact details, photos. Written by the admin panel |
 | `index.html`, `styles.css`, `app.js` | The public menu page, its look, and the script that draws it from `menu.js` |
 | `terms.html` | Terms and conditions (no-refund policy); charges and areas are filled from `menu.js` |
+| `privacy.html` | Privacy policy |
 | `credits.html` | Photo credits page, filled from `menu.js` |
 | `media/` | Photos (and later videos), one per category |
 | `admin/` | The admin panel page |

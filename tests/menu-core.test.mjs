@@ -95,3 +95,12 @@ test('a menu without charges or payment still works (older menu.js)', () => {
   assert.deepEqual(r.menu.charges, { packing: 0, delivery: 0, freeAreas: [] });
   assert.deepEqual(r.menu.payment, { upiId: '', upiName: '' });
 });
+
+test('a dish can carry an optional shelf life', () => {
+  const m = live();
+  m.categories[0].items[0].shelfLife = '  Same day  ';
+  const r = validateMenu(m);
+  assert.equal(r.ok, true);
+  assert.equal(r.menu.categories[0].items[0].shelfLife, 'Same day');
+  assert.equal('shelfLife' in r.menu.categories[0].items[1], false);
+});

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4d2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Privacy policy · Jameel's Kitchen</title>
+<meta name="description" content="What information Jameel's Kitchen receives when you order, and how it is used.">
+</head>
+<body>
+<main class="page">
+  <p><a href="./">&larr; Back to the menu</a></p>
+  <h1>Privacy policy</h1>
+  <p class="updated">Jameel's Kitchen, home kitchen, Mumbra. Last updated 28 December 2026.</p>
+
+  <p class="note">In short: this website does not have accounts, does not use advertising or tracking, and does not keep your details. Your order reaches us only when you send it yourself on WhatsApp.</p>
+
+  <h2>1. What you give us</h2>
+  <ul>
+    <li><strong>Your order:</strong> the dishes and quantities, the delivery area you choose, your name and your delivery address.</li>
+    <li><strong>Your WhatsApp number and profile name</strong>, which WhatsApp shows us when you send the order.</li>
+    <li><strong>Payment proof:</strong> the UPI payment screenshot you send us, and the payer name and UPI reference our UPI app shows for your payment.</li>
+    <li><strong>Health information, only if you choose to tell us:</strong> for example an allergy or dietary need you mention in the chat.</li>
+  </ul>
+
+  <h2>2. How we use it</h2>
+  <ul>
+    <li>To confirm, prepare and deliver your order, and to contact you about it.</li>
+    <li>To check your payment, and to return it if we cannot take the order.</li>
+    <li>To keep the records of orders and payments that a business has to keep.</li>
+  </ul>
+  <p>We do not sell your information and we do not use it for advertising. We do not send promotional messages unless you ask us to.</p>
+
+  <h2>3. Who else sees it</h2>
+  <ul>
+    <li><strong>The person delivering your order</strong> is given your name, address and phone number.</li>
+    <li><strong>WhatsApp (Meta)</strong> carries the messages between you and us, under WhatsApp's own privacy policy.</li>
+    <li><strong>Your bank and UPI app, and ours,</strong> process the payment. We never see your bank account number, card details or UPI PIN, and we will never ask for them.</li>
+  </ul>
+
+  <h2>4. What this website does on your phone</h2>
+  <ul>
+    <li><strong>Your order list</strong> (dishes and quantities only) is saved in your own browser so it is still there if you come back. It is not sent to us. Pressing "Clear order" or clearing your browser data removes it.</li>
+    <li><strong>Your name and address</strong> typed into the order are not saved by the website. They go only into the WhatsApp message that you send.</li>
+    <li>The website does not use cookies, analytics or advertising trackers.</li>
+    <li>Like any website, the company that hosts it (Cloudflare) and the service that provides its lettering (Google Fonts) receive your device's internet address and browser type when the page loads.</li>
+  </ul>
+
+  <h2>5. How long we keep it</h2>
+  <ul>
+    <li>Your chat with us stays in WhatsApp on our phone until it is deleted. Payment records stay in our UPI app and bank statement as banks require.</li>
+    <li>You can ask us at any time to delete your chat, address and any health information you gave us, and we will do so unless we need to keep a record of the payment.</li>
+  </ul>
+
+  <h2>6. Your choices</h2>
+  <ul>
+    <li>You can ask what information we hold about you, ask us to correct it, or ask us to delete it, by messaging us on WhatsApp.</li>
+    <li>You do not have to tell us about a health condition, but if you have an allergy we strongly ask that you do before ordering. See the <a href="terms.html">terms and conditions</a>.</li>
+  </ul>
+
+  <h2>7. Contact</h2>
+  <p id="t-contact">For any privacy question or request, message us on WhatsApp.</p>
+</main>
+
+<script src="menu.js"></script>
+<script>
+  (function () {
+    var K = window.KITCHEN || {};
+    var wa = String((K.contact && K.contact.whatsapp) || '').replace(/\D/g, '');
+    if (!wa) return;
+    var p = document.getElementById('t-contact');
+    p.textContent = 'For any privacy question or request, message us on WhatsApp: ';
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/' + wa;
+    a.textContent = wa.length === 12 && wa.indexOf('91') === 0 ? wa.slice(2) : wa;
+    p.appendChild(a);
+  })();
+</script>
+</body>
+</html>
