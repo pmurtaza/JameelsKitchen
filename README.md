@@ -1,40 +1,73 @@
 # Jameel's Kitchen
 
-Menu website for Jameel's Kitchen, a home kitchen in Mumbra. A plain static
-site: no build step, no dependencies. Open the files and edit them.
+Menu website for Jameel's Kitchen, a home kitchen in Mumbra, with a cart that
+sends the order on WhatsApp and an admin panel for editing the menu.
+
+- Live site: https://jameels-kitchen.pages.dev
+- Admin panel: https://jameels-kitchen.pages.dev/admin/
+- Hosting: Cloudflare Pages, connected to this GitHub repo. **Every push to
+  `main` deploys the site** (about a minute). No build step.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 | --- | --- |
-| `menu.js` | **All content**: the 9 categories, every dish and price, contact details, photos and videos |
-| `index.html` | Page shell and the badge logo |
-| `styles.css` | Look of the page (cream background, green badge, coloured cards) |
-| `app.js` | Draws the page from `menu.js` |
+| `menu.js` | **All content**: categories, dishes, prices, contact details, photos. Written by the admin panel |
+| `index.html`, `styles.css`, `app.js` | The public menu page, its look, and the script that draws it from `menu.js` |
 | `credits.html` | Photo credits page, filled from `menu.js` |
+| `media/` | Photos (and later videos), one per category |
+| `admin/` | The admin panel page |
+| `functions/api/` | Cloudflare Pages Functions behind the admin panel: `login`, `menu`, `save` |
+| `shared/` | Code used by both the admin page and the functions (menu rules, GitHub calls) |
+| `tests/` | Automated tests (`npm test`) |
 | `og.png`, `apple-touch-icon.png` | Link-preview image (WhatsApp shares) and home-screen icon |
-| `media/` | Photos and videos, one per category |
-| `serve.js` | Small local preview server |
+| `serve.js` | Small local preview server for the public site only |
 
-## Preview locally
+## Admin panel
+
+Open `/admin/`, enter the admin password, edit, press **Publish changes**.
+You can change the tagline and WhatsApp number, add / rename / reorder / delete
+categories and dishes, set prices, veg or non-veg, notes, category colours, and
+upload or remove category photos (photos are shrunk to 1200 px in the browser).
+
+Publishing checks the menu, then writes `menu.js` and any new photos to this
+repo as one commit ("Menu update from the admin panel"). Cloudflare then
+redeploys, so changes show on the site after about a minute. Photos that are no
+longer used are deleted in the same commit. Every change is in the git history
+and can be undone by reverting its commit.
+
+### One-time setup (two Cloudflare secrets)
+
+The panel refuses to work until both exist. Run each command and type the value
+when asked; they are stored encrypted by Cloudflare and are not in this repo.
 
 ```
-node serve.js
+npx wrangler pages secret put ADMIN_PASSWORD --project-name jameels-kitchen
+npx wrangler pages secret put GITHUB_TOKEN --project-name jameels-kitchen
 ```
 
-Then open http://127.0.0.1:8094 (pass another port as an argument if needed).
+- `ADMIN_PASSWORD`: the password for the panel. Make it long; anyone who has it
+  can change the menu.
+- `GITHUB_TOKEN`: a GitHub *fine-grained personal access token* limited to the
+  `pmurtaza/JameelsKitchen` repository with **Contents: Read and write** and
+  nothing else (GitHub → Settings → Developer settings → Fine-grained tokens).
 
-## Common changes (all in `menu.js`)
+Secrets apply from the next deployment, so push any commit (or press "Retry
+deployment" in the Cloudflare dashboard) after setting them.
 
-- **Veg / non-veg**: each dish has `veg: true` or `veg: false`; it sets the symbol and the filters.
-- **Change a price**: edit the `price` number of the dish.
-- **Add or remove a dish**: add or delete a `{ name: '...', price: 00 }` line.
-- **Add a photo**: save it in `media/`, set the category's `photo` and `alt`.
-  If the photo is not your own, fill in `credit`; it is listed on `credits.html`, linked from the footer.
-- **Add a video**: save it in `media/`, set the category's `video`. The video
-  replaces the photo in that card; the photo is used as its still frame.
-- **Contact details / ordering**: fill in the `contact` block at the top. With
-  `orderButton: true` customers add dishes to a cart and send the order as a
-  WhatsApp message to that number. The cart is kept in the visitor's browser only.
+## Working on the code
+
+```
+node serve.js        # public site only, http://127.0.0.1:8094
+npm run dev          # site + admin panel + functions, http://127.0.0.1:8788
+npm test             # run the tests
+```
+
+For `npm run dev`, copy `.dev.vars.example` to `.dev.vars` first. With
+`DRY_RUN=1` the admin panel checks a save and reports what it would commit,
+without touching GitHub. The same tests run on GitHub for every push.
+
+`menu.js` can still be edited by hand: keep it valid JSON between
+`window.KITCHEN =` and the final `;`, and run `npm test` before pushing.
 
 The script font (Kaushan Script) and body font (Nunito) load from Google Fonts.

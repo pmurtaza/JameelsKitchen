@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing with "npm run dev" (wrangler pages dev).
+# .dev.vars is never committed. On the live site these are Cloudflare secrets.
+ADMIN_PASSWORD=choose-a-local-test-password
+# DRY_RUN=1 checks a save and shows what would be committed, without touching GitHub.
+DRY_RUN=1
+# GITHUB_TOKEN=only-needed-to-really-publish

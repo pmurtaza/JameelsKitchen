@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Jameel's Kitchen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f4d2e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">Jameel's Kitchen <small>admin</small></span>
+  <a href="../" target="_blank" rel="noopener">View site</a>
+  <button type="button" id="logout" class="link" hidden>Log out</button>
+</header>
+
+<!-- login -->
+<form id="login" class="panel login" hidden>
+  <h1>Menu admin</h1>
+  <label for="password">Admin password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button type="submit" class="primary">Log in</button>
+  <p id="loginmsg" class="msg" role="alert"></p>
+</form>
+
+<!-- editor -->
+<main id="editor" hidden>
+  <section class="panel">
+    <h2>Kitchen details</h2>
+    <div class="grid2">
+      <label>Tagline under the logo <input id="f-tagline" maxlength="80"></label>
+      <label>WhatsApp number, with country code <input id="f-whatsapp" inputmode="numeric" maxlength="20" placeholder="919800000000"></label>
+    </div>
+    <label class="check"><input id="f-order" type="checkbox"> Let customers build an order and send it on WhatsApp</label>
+  </section>
+
+  <div id="cats"></div>
+
+  <button type="button" id="addcat" class="add wide">+ Add a category</button>
+</main>
+
+<div id="savebar" class="savebar" hidden>
+  <p id="status" class="status" role="status"></p>
+  <button type="button" id="publish" class="primary">Publish changes</button>
+</div>
+
+<noscript><p class="panel">The admin panel needs JavaScript.</p></noscript>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
