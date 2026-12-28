@@ -105,7 +105,7 @@
   /* ---- photo credits ---- */
   if (credits.length) {
     var box = document.getElementById('credits');
-    box.appendChild(el('p', 'credits-title', 'Photo credits'));
+    box.appendChild(el('p', 'credits-title', 'Photos are for illustration and are not of our own dishes. Credits:'));
     var ul = el('ul');
     credits.forEach(function (c) {
       var li = el('li', null, c.title + ': ');
