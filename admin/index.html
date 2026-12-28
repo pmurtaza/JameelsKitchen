@@ -40,6 +40,21 @@
     <label class="check"><input id="f-order" type="checkbox"> Let customers build an order and send it on WhatsApp</label>
   </section>
 
+  <section class="panel">
+    <h2>Packing, delivery and payment</h2>
+    <div class="grid2">
+      <label>Packing charge per order, ₹ <input id="f-packing" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Delivery charge outside the free areas, ₹ <input id="f-delivery" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    <p class="hint">Leave the delivery charge at 0 to show "Confirmed on WhatsApp" instead of an amount.</p>
+    <label>Free delivery areas, one per line <textarea id="f-areas" rows="3" maxlength="500"></textarea></label>
+    <div class="grid2">
+      <label>UPI ID for payments <input id="f-upi" maxlength="120" placeholder="name@bank" autocapitalize="none" spellcheck="false"></label>
+      <label>Name shown in the UPI app <input id="f-upiname" maxlength="60"></label>
+    </div>
+    <p class="hint">Leave the UPI ID empty to hide the payment box.</p>
+  </section>
+
   <div id="cats"></div>
 
   <button type="button" id="addcat" class="add wide">+ Add a category</button>

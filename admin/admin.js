@@ -233,6 +233,13 @@ function render() {
   bind('f-tagline', () => menu.tagline || '', v => { menu.tagline = v; });
   bind('f-whatsapp', () => menu.contact.whatsapp || '', v => { menu.contact.whatsapp = v.replace(/\D/g, ''); });
   bind('f-order', () => !!menu.contact.orderButton, v => { menu.contact.orderButton = v; });
+  menu.charges = menu.charges || { packing: 0, delivery: 0, freeAreas: [] };
+  menu.payment = menu.payment || { upiId: '', upiName: '' };
+  bind('f-packing', () => menu.charges.packing || 0, v => { menu.charges.packing = Number(v || 0); });
+  bind('f-delivery', () => menu.charges.delivery || 0, v => { menu.charges.delivery = Number(v || 0); });
+  bind('f-areas', () => (menu.charges.freeAreas || []).join('\n'), v => { menu.charges.freeAreas = v.split('\n').map(s => s.trim()).filter(Boolean); });
+  bind('f-upi', () => menu.payment.upiId || '', v => { menu.payment.upiId = v.trim(); });
+  bind('f-upiname', () => menu.payment.upiName || '', v => { menu.payment.upiName = v; });
   $('cats').replaceChildren(...menu.categories.map(catPanel));
 }
 

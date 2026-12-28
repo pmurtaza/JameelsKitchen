@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms and conditions · Jameel's Kitchen</title>
+<meta name="description" content="Ordering, delivery, payment and no-refund terms of Jameel's Kitchen.">
+<meta name="theme-color" content="#0f4d2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <p><a href="./">&larr; Back to the menu</a></p>
+  <h1>Terms and conditions</h1>
+  <p class="updated">Jameel's Kitchen, home kitchen, Mumbra. Last updated 28 December 2026.</p>
+
+  <h2>1. Placing an order</h2>
+  <ul>
+    <li>Orders are placed by sending the order message from this website to us on WhatsApp.</li>
+    <li>An order is accepted only when we confirm it in the WhatsApp chat. We may decline an order, for example if a dish is not available.</li>
+    <li>Prices on the menu are in Indian rupees (₹) and can change without notice. The price that applies is the one shown when you send your order.</li>
+  </ul>
+
+  <h2>2. Packing and delivery charges</h2>
+  <ul>
+    <li id="t-packing">A packing charge may be added to each order.</li>
+    <li id="t-free">Delivery is free within the free delivery areas shown when you order.</li>
+    <li id="t-other">Delivery to any other area is charged. The charge is shown in the order or confirmed by us on WhatsApp before you pay.</li>
+    <li>You choose your delivery area yourself when ordering. If the address turns out to be outside the free area, the delivery charge applies.</li>
+  </ul>
+
+  <h2>3. Payment</h2>
+  <ul>
+    <li id="t-upi">Payment is made by UPI to the UPI ID shown in the order.</li>
+    <li>Please send the payment screenshot in the same WhatsApp chat. We start preparing your order after the payment is received.</li>
+    <li>Check the UPI ID and the amount before you pay. We are not responsible for money sent to a wrong UPI ID.</li>
+  </ul>
+
+  <h2>4. No refunds, no cancellations</h2>
+  <ul>
+    <li><strong>All orders are non-refundable.</strong> Once an order is confirmed and paid for, it cannot be cancelled, changed or refunded, because the food is prepared fresh for your order.</li>
+    <li>If you are not available to receive the order at the address and time agreed, the order is treated as delivered and no refund is given.</li>
+    <li>If we are unable to prepare or deliver an order we have accepted, we will return the amount you paid for it.</li>
+  </ul>
+
+  <h2>5. Food</h2>
+  <ul>
+    <li>The veg and non-veg marks on the menu are a guide. Food is prepared in a home kitchen where both are cooked.</li>
+    <li>If you have an allergy or a dietary need, tell us on WhatsApp before you confirm your order.</li>
+    <li>Photos on the menu are for illustration; the dish you receive may look different.</li>
+  </ul>
+
+  <h2>6. Contact</h2>
+  <p id="t-contact">For any question about an order, message us on WhatsApp.</p>
+</main>
+
+<script src="menu.js"></script>
+<script>
+  /* Fills in the current charges, areas and contact details from menu.js */
+  (function () {
+    var K = window.KITCHEN || {}, c = K.charges || {}, cur = K.currency || '₹';
+    var set = function (id, text) { document.getElementById(id).textContent = text; };
+    if (c.packing > 0) set('t-packing', 'A packing charge of ' + cur + c.packing + ' is added to each order.');
+    if ((c.freeAreas || []).length) set('t-free', 'Delivery is free in these areas: ' + c.freeAreas.join('; ') + '.');
+    if (c.delivery > 0) set('t-other', 'Delivery to any other area is charged at ' + cur + c.delivery + ' per order.');
+    if (K.payment && K.payment.upiId) set('t-upi', 'Payment is made by UPI to ' + K.payment.upiId + '.');
+    var wa = String((K.contact && K.contact.whatsapp) || '').replace(/\D/g, '');
+    if (wa) {
+      var p = document.getElementById('t-contact');
+      p.textContent = 'For any question about an order, message us on WhatsApp: ';
+      var a = document.createElement('a');
+      a.href = 'https://wa.me/' + wa;
+      a.textContent = wa.length === 12 && wa.indexOf('91') === 0 ? wa.slice(2) : wa;
+      p.appendChild(a);
+    }
+  })();
+</script>
+</body>
+</html>

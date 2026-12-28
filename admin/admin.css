@@ -108,3 +108,11 @@ input[type="color"] { width: 48px; height: 44px; padding: 2px; border: 1.5px sol
 .status.good { color: #1a7a36; }
 .status ul { margin: 4px 0 0; padding-left: 18px; font-weight: 600; max-height: 30vh; overflow: auto; }
 .savebar .primary { flex: 0 0 auto; }
+textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(15, 77, 46, .16); }
+.hint { margin: 6px 0 12px; font-size: 13px; color: var(--muted); }
+.panel > label { margin-top: 10px; }

@@ -14,6 +14,7 @@ sends the order on WhatsApp and an admin panel for editing the menu.
 | --- | --- |
 | `menu.js` | **All content**: categories, dishes, prices, contact details, photos. Written by the admin panel |
 | `index.html`, `styles.css`, `app.js` | The public menu page, its look, and the script that draws it from `menu.js` |
+| `terms.html` | Terms and conditions (no-refund policy); charges and areas are filled from `menu.js` |
 | `credits.html` | Photo credits page, filled from `menu.js` |
 | `media/` | Photos (and later videos), one per category |
 | `admin/` | The admin panel page |
@@ -26,7 +27,8 @@ sends the order on WhatsApp and an admin panel for editing the menu.
 ## Admin panel
 
 Open `/admin/`, enter the admin password, edit, press **Publish changes**.
-You can change the tagline and WhatsApp number, add / rename / reorder / delete
+You can change the tagline, WhatsApp number, packing and delivery charges, free
+delivery areas and the UPI ID, add / rename / reorder / delete
 categories and dishes, set prices, veg or non-veg, notes, category colours, and
 upload or remove category photos (photos are shrunk to 1200 px in the browser).
 
