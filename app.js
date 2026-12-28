@@ -201,6 +201,30 @@
   var sheet = document.getElementById('cart');
   var lines = document.getElementById('cartlines');
   var send = document.getElementById('cartsend');
+  var charges = K.charges || {};
+  var areasBox = document.getElementById('areas');
+  var custName = document.getElementById('custname');
+  var custAddr = document.getElementById('custaddr');
+  var agree = document.getElementById('agree');
+
+  /* delivery areas: the free ones from menu.js, then "anywhere else" */
+  var areaList = (charges.freeAreas || []).map(function (a) { return { label: a, free: true }; });
+  if (areaList.length) areaList.push({ label: 'Another area', free: false });
+  areaList.forEach(function (a, i) {
+    var lab = el('label', 'area');
+    var radio = document.createElement('input');
+    radio.type = 'radio'; radio.name = 'area'; radio.value = String(i);
+    radio.addEventListener('change', function () { refreshCart(); });
+    lab.appendChild(radio);
+    lab.appendChild(el('span', 'area-name', a.label));
+    lab.appendChild(el('span', 'area-fee', a.free ? 'Free' : charges.delivery > 0 ? K.currency + charges.delivery : 'Charged'));
+    document.getElementById('arealist').appendChild(lab);
+  });
+  areasBox.hidden = !areaList.length;
+  function areaChoice() {
+    var picked = document.querySelector('input[name="area"]:checked');
+    return picked ? areaList[+picked.value] : null;
+  }
 
   function refreshCart() {
     var count = 0, total = 0, msg = [];
@@ -234,9 +258,57 @@
     });
 
     document.getElementById('cartsum').textContent = count + (count === 1 ? ' item' : ' items') + ' \u00b7 ' + K.currency + total;
-    document.getElementById('carttotal').textContent = K.currency + total;
-    send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(
-      'Hello, I would like to order from ' + K.name + ':\n\n' + msg.join('\n') + '\n\nTotal: ' + K.currency + total);
+
+    /* ---- charges: packing per order, delivery by area ---- */
+    var money = function (n) { return K.currency + n; };
+    var area = areaChoice();                       /* null until the customer picks one */
+    var needArea = !areasBox.hidden && !area;
+    var packing = count ? (charges.packing || 0) : 0;
+    var deliveryKnown = !area || area.free || charges.delivery > 0;
+    var delivery = area && !area.free ? (charges.delivery || 0) : 0;
+    var grand = total + packing + delivery;
+
+    var sums = document.getElementById('cartsums');
+    sums.textContent = '';
+    var row = function (k, v) { sums.appendChild(el('dt', null, k)); sums.appendChild(el('dd', null, v)); };
+    var deliveryText = !area ? 'Choose an area' : area.free ? 'Free' : charges.delivery > 0 ? money(delivery) : 'Confirmed on WhatsApp';
+    if (packing || !areasBox.hidden) row('Items', money(total));
+    if (packing) row('Packing', money(packing));
+    if (!areasBox.hidden) row('Delivery', deliveryText);
+    document.getElementById('carttotal').textContent = money(grand) + (deliveryKnown ? '' : ' + delivery');
+
+    /* ---- UPI payment ---- */
+    var upi = (K.payment && K.payment.upiId) || '';
+    document.getElementById('pay').hidden = !upi;
+    if (upi) {
+      document.getElementById('upiid').textContent = upi;
+      var link = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(K.payment.upiName || K.name) + '&cu=INR&tn=' + encodeURIComponent(K.name + ' order');
+      if (deliveryKnown && !needArea) link += '&am=' + grand.toFixed(2);
+      document.getElementById('upipay').href = link;
+      document.getElementById('upipay').textContent = deliveryKnown && !needArea ? 'Pay ' + money(grand) + ' with a UPI app' : 'Open a UPI app to pay';
+    }
+
+    /* ---- the WhatsApp message ---- */
+    var name = custName.value.trim(), addr = custAddr.value.trim();
+    var text = ['Hello, I would like to order from ' + K.name + ':', ''].concat(msg);
+    text.push('');
+    if (packing || area) text.push('Items: ' + money(total));
+    if (packing) text.push('Packing: ' + money(packing));
+    if (area) text.push('Delivery (' + area.label + '): ' + (area.free ? 'Free' : charges.delivery > 0 ? money(delivery) : 'to be confirmed'));
+    text.push('Total: ' + money(grand) + (deliveryKnown ? '' : ' + delivery charge'));
+    if (name || addr) text.push('');
+    if (name) text.push('Name: ' + name);
+    if (addr) text.push('Address: ' + addr);
+    text.push('');
+    if (upi) text.push('Payment: UPI to ' + upi + '. I will send the payment screenshot here.');
+    text.push('I accept the terms and conditions (orders are non-refundable): ' + new URL('terms.html', location.href).href);
+    send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text.join('\n'));
+
+    /* the send button stays off until the order can be delivered */
+    var missing = needArea ? 'Choose where we should deliver.' : !addr ? 'Enter your delivery address.' : !agree.checked ? 'Tick the box to accept the terms.' : '';
+    document.getElementById('cartneed').textContent = missing;
+    send.classList.toggle('off', !!missing);
+    send.setAttribute('aria-disabled', String(!!missing));
     if (count && !bar.hidden) {            /* small pulse when the order changes */
       bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump');
     }
@@ -249,6 +321,14 @@
     document.getElementById('cartopen').addEventListener('click', function () { sheet.showModal(); });
     document.getElementById('cartclose').addEventListener('click', function () { sheet.close(); });
     document.getElementById('cartclear').addEventListener('click', function () { cart = {}; setQty('', 0); });
+    [custName, custAddr].forEach(function (f) { f.addEventListener('input', refreshCart); });
+    agree.addEventListener('change', refreshCart);
+    send.addEventListener('click', function (e) { if (send.classList.contains('off')) e.preventDefault(); });
+    document.getElementById('upicopy').addEventListener('click', function () {
+      var b = this, id = document.getElementById('upiid').textContent;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(id).then(done, function () {});
+    });
     sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });   /* tap outside */
     refreshCart();
   }

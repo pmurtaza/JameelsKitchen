@@ -6,6 +6,7 @@
 
 export const PHOTO_PATH = /^media\/[A-Za-z0-9._-]{1,80}\.(jpg|jpeg|png|webp)$/;
 const VIDEO_PATH = /^media\/[A-Za-z0-9._-]{1,80}\.(mp4|webm)$/;
+const UPI_ID = /^[A-Za-z0-9._-]{2,100}@[A-Za-z0-9]{2,40}$/;
 const HTTPS_URL = /^https:\/\/[^\s"'<>]{1,400}$/;
 
 const HEADER = `/*
@@ -19,6 +20,9 @@ const HEADER = `/*
  *   https link), alt describes the picture, credit is { text, url } for photos
  *   that are not your own (listed on credits.html) or null.
  * contact: whatsapp is digits with country code; orderButton turns ordering on.
+ * charges: packing is a flat amount per order; freeAreas get free delivery;
+ *   delivery is the charge for any other area (0 = "confirmed on WhatsApp").
+ * payment: upiId is shown in the order sheet so customers can pay by UPI.
  */
 `;
 
@@ -41,8 +45,22 @@ export function validateMenu(input) {
       whatsapp: str(m.contact && m.contact.whatsapp, 20).replace(/\D/g, ''),
       orderButton: !!(m.contact && m.contact.orderButton)
     },
+    charges: {
+      packing: Number((m.charges && m.charges.packing) || 0),
+      delivery: Number((m.charges && m.charges.delivery) || 0),
+      freeAreas: (Array.isArray(m.charges && m.charges.freeAreas) ? m.charges.freeAreas : []).map(a => str(a, 60)).filter(Boolean).slice(0, 8)
+    },
+    payment: {
+      upiId: str(m.payment && m.payment.upiId, 120),
+      upiName: str(m.payment && m.payment.upiName, 60)
+    },
     categories: []
   };
+  for (const k of ['packing', 'delivery']) {
+    const v = out.charges[k];
+    if (!Number.isFinite(v) || v < 0 || v > 10000) errors.push('The ' + k + ' charge must be a number (0 for none).');
+  }
+  if (out.payment.upiId && !UPI_ID.test(out.payment.upiId)) errors.push('The UPI ID should look like name@bank.');
   if (!out.name) errors.push('The kitchen name is empty.');
   const wa = out.contact.whatsapp;
   if (wa && (wa.length < 10 || wa.length > 15)) errors.push('The WhatsApp number should be 10 to 15 digits, with country code.');

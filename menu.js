@@ -9,6 +9,9 @@
  *   https link), alt describes the picture, credit is { text, url } for photos
  *   that are not your own (listed on credits.html) or null.
  * contact: whatsapp is digits with country code; orderButton turns ordering on.
+ * charges: packing is a flat amount per order; freeAreas get free delivery;
+ *   delivery is the charge for any other area (0 = "confirmed on WhatsApp").
+ * payment: upiId is shown in the order sheet so customers can pay by UPI.
  */
 window.KITCHEN = {
   "name": "Jameel's Kitchen",
@@ -18,6 +21,18 @@ window.KITCHEN = {
     "owner": "",
     "whatsapp": "919619446733",
     "orderButton": true
+  },
+  "charges": {
+    "packing": 0,
+    "delivery": 0,
+    "freeAreas": [
+      "Within 2 km of Mumbra Station",
+      "Within 2 km of Fort (CST) Station"
+    ]
+  },
+  "payment": {
+    "upiId": "",
+    "upiName": ""
   },
   "categories": [
     {

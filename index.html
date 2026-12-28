@@ -66,7 +66,27 @@
     <button type="button" id="cartclose" class="cart-x" aria-label="Close">&times;</button>
   </div>
   <ul id="cartlines" class="cart-lines"></ul>
+  <fieldset id="areas" class="areas" hidden>
+    <legend>Where should we deliver?</legend>
+    <div id="arealist"></div>
+  </fieldset>
+  <div class="cart-form">
+    <label>Your name <input id="custname" autocomplete="name" maxlength="60"></label>
+    <label>Delivery address <textarea id="custaddr" rows="2" maxlength="200" autocomplete="street-address"></textarea></label>
+  </div>
+
+  <dl id="cartsums" class="cart-sums"></dl>
   <p class="cart-total"><span>Total</span><strong id="carttotal"></strong></p>
+
+  <div id="pay" class="pay" hidden>
+    <p class="pay-title">Pay by UPI</p>
+    <p class="pay-id"><span id="upiid"></span> <button type="button" id="upicopy" class="pay-copy">Copy</button></p>
+    <a id="upipay" class="pay-app">Open a UPI app to pay</a>
+    <p class="pay-note">After paying, send the payment screenshot in the same WhatsApp chat.</p>
+  </div>
+
+  <label class="agree"><input type="checkbox" id="agree"> <span>I accept the <a href="terms.html" target="_blank" rel="noopener">terms and conditions</a>. Orders are non-refundable.</span></label>
+  <p id="cartneed" class="cart-need" role="status"></p>
   <a id="cartsend" class="order-btn cart-send" target="_blank" rel="noopener">Send order on WhatsApp</a>
   <p class="cart-hint">This opens WhatsApp with your order written out. Press send there to place it.</p>
   <button type="button" id="cartclear" class="cart-clear">Clear order</button>
@@ -77,6 +97,7 @@
 <footer class="foot">
   <p class="foot-name">Jameel's Kitchen</p>
   <p>All prices in rupees (₹).</p>
+  <p><a href="terms.html">Terms and conditions</a></p>
   <div id="credits" class="credits" hidden></div>
 </footer>
 

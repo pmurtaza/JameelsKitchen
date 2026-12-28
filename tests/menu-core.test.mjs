@@ -71,3 +71,27 @@ test('slugify makes safe category ids', () => {
 test('parseMenuJs rejects a file without the menu', () => {
   assert.throws(() => parseMenuJs('/* nothing here */'));
 });
+
+test('charges and UPI settings are cleaned and checked', () => {
+  const m = live();
+  m.charges = { packing: '10', delivery: 30, freeAreas: ['  Near Mumbra Station ', '', 'Near CST'], junk: 1 };
+  m.payment = { upiId: 'kitchen.name@okbank', upiName: 'Kitchen', pin: '1234' };
+  const r = validateMenu(m);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.menu.charges, { packing: 10, delivery: 30, freeAreas: ['Near Mumbra Station', 'Near CST'] });
+  assert.deepEqual(r.menu.payment, { upiId: 'kitchen.name@okbank', upiName: 'Kitchen' });
+
+  const bad = (change, pattern) => { const x = live(); change(x); assert.match(validateMenu(x).errors.join('\n'), pattern); };
+  bad(x => { x.charges = { packing: -1 }; }, /packing charge must be a number/);
+  bad(x => { x.charges = { delivery: 'lots' }; }, /delivery charge must be a number/);
+  bad(x => { x.payment = { upiId: 'not a upi id' }; }, /UPI ID should look like/);
+  bad(x => { x.payment = { upiId: 'https://evil.example/pay' }; }, /UPI ID should look like/);
+});
+
+test('a menu without charges or payment still works (older menu.js)', () => {
+  const m = live(); delete m.charges; delete m.payment;
+  const r = validateMenu(m);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.menu.charges, { packing: 0, delivery: 0, freeAreas: [] });
+  assert.deepEqual(r.menu.payment, { upiId: '', upiName: '' });
+});
