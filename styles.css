@@ -368,3 +368,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .cartbar, .cartbar.bump, .cart[open] { animation: none; }
   .qty-btn:active { transform: none; }
 }
+
+/* keep the dish count just under the photo, whatever the heading size */
+.media + .card-head { align-items: flex-start; }
+.media + .card-head .count { margin: 35px 0 0; }
