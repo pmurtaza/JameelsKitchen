@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jameel's Kitchen · Menu</title>
+<meta name="description" content="Menu of Jameel's Kitchen, a home kitchen in Mumbra: parathas, sandwiches, pav and burgers, samosa, snacks and more.">
+<meta name="theme-color" content="#0f4d2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge" role="img" aria-label="Jameel's Kitchen logo">
+    <svg class="hat" viewBox="0 0 64 52" aria-hidden="true">
+      <path d="M16 34c-7-1-12-6-12-13C4 13 10 8 17 9c2-5 8-8 15-8s13 3 15 8c7-1 13 4 13 12 0 7-5 12-12 13v6H16z" fill="#fff"/>
+      <rect x="16" y="43" width="32" height="7" rx="2" fill="#fff"/>
+      <path d="M25 24v10M32 22v12M39 24v10" stroke="#0f4d2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="badge-line1">Jameel's</span>
+    <span class="badge-line2">Kitchen</span>
+  </div>
+  <h1 class="visually-hidden">Jameel's Kitchen menu</h1>
+  <p class="tagline" id="tagline"></p>
+  <div id="contact" class="contact" hidden></div>
+</header>
+
+<nav class="jump" id="jump" aria-label="Menu categories"></nav>
+
+<main id="menu" class="menu"></main>
+
+<noscript><p class="noscript">This menu needs JavaScript to display.</p></noscript>
+
+<footer class="foot">
+  <p>All prices in rupees (₹).</p>
+  <div id="credits" class="credits" hidden></div>
+</footer>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
