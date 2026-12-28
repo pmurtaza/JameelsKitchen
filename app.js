@@ -207,6 +207,25 @@
   var custName = document.getElementById('custname');
   var custAddr = document.getElementById('custaddr');
   var agree = document.getElementById('agree');
+  var custPhone = document.getElementById('custphone');
+
+  /* Each order gets a short number (JK-XXXXX) that goes in the WhatsApp message
+     and in the copy kept for the kitchen. A new number is made once a sent order is changed. */
+  var CODE = 'jk-order-code', SENT = 'jk-order-sent';
+  function recall(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function newCode() {
+    var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(5), s = 'JK-';
+    crypto.getRandomValues(r);
+    for (var i = 0; i < 5; i++) s += letters[r[i] % 32];
+    keep(CODE, s);
+    return s;
+  }
+  var orderCode = /^JK-[A-HJ-NP-Z2-9]{5}$/.test(recall(CODE)) ? recall(CODE) : newCode();
+  function phoneDigits() {
+    var d = custPhone.value.replace(/\D/g, '').replace(/^0+/, '');
+    return d.length >= 10 && d.length <= 15 ? d : '';
+  }
 
   /* delivery areas: the free ones from menu.js, then "anywhere else" */
   var areaList = (charges.freeAreas || []).map(function (a) { return { label: a, free: true }; });
@@ -258,6 +277,9 @@
       });
     });
 
+    var sentAs = recall(SENT);
+    if (sentAs && sentAs !== JSON.stringify(cart)) { orderCode = newCode(); keep(SENT, ''); }   /* changed after sending: a new order */
+
     document.getElementById('cartsum').textContent = count + (count === 1 ? ' item' : ' items') + ' \u00b7 ' + K.currency + total;
 
     /* ---- charges: packing per order, delivery by area ---- */
@@ -291,7 +313,7 @@
 
     /* ---- the WhatsApp message ---- */
     var name = custName.value.trim(), addr = custAddr.value.trim();
-    var text = ['Hello, I would like to order from ' + K.name + ':', ''].concat(msg);
+    var text = ['Hello, I would like to order from ' + K.name + ':', 'Order no: ' + orderCode, ''].concat(msg);
     text.push('');
     if (packing || area) text.push('Items: ' + money(total));
     if (packing) text.push('Packing: ' + money(packing));
@@ -307,7 +329,7 @@
     send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text.join('\n'));
 
     /* the send button stays off until the order can be delivered */
-    var missing = needArea ? 'Choose where we should deliver.' : !addr ? 'Enter your delivery address.' : !agree.checked ? 'Tick the box to accept the terms.' : '';
+    var missing = needArea ? 'Choose where we should deliver.' : !phoneDigits() ? 'Enter your WhatsApp number.' : !addr ? 'Enter your delivery address.' : !agree.checked ? 'Tick the box to accept the terms.' : '';
     document.getElementById('cartneed').textContent = missing;
     send.classList.toggle('off', !!missing);
     send.setAttribute('aria-disabled', String(!!missing));
@@ -323,9 +345,23 @@
     document.getElementById('cartopen').addEventListener('click', function () { sheet.showModal(); });
     document.getElementById('cartclose').addEventListener('click', function () { sheet.close(); });
     document.getElementById('cartclear').addEventListener('click', function () { cart = {}; setQty('', 0); });
-    [custName, custAddr].forEach(function (f) { f.addEventListener('input', refreshCart); });
+    [custName, custAddr, custPhone].forEach(function (f) { f.addEventListener('input', refreshCart); });
     agree.addEventListener('change', refreshCart);
-    send.addEventListener('click', function (e) { if (send.classList.contains('off')) e.preventDefault(); });
+    send.addEventListener('click', function (e) {
+      if (send.classList.contains('off')) { e.preventDefault(); return; }
+      /* keep a copy for the kitchen's order list; WhatsApp still carries the order if this fails */
+      var area = areaChoice();
+      var copy = {
+        code: orderCode,
+        items: Object.keys(cart).map(function (n) { return { name: n, qty: cart[n] }; }),
+        area: area ? areaList.indexOf(area) : null,
+        name: custName.value.trim(), phone: phoneDigits(), address: custAddr.value.trim()
+      };
+      keep(SENT, JSON.stringify(cart));
+      try {
+        fetch('api/order', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(copy) }).catch(function () {});
+      } catch (err) { /* ignore */ }
+    });
     document.getElementById('upicopy').addEventListener('click', function () {
       var b = this, id = document.getElementById('upiid').textContent;
       var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
