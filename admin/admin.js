@@ -87,10 +87,19 @@ async function start() {
   setStatus(canPublish ? 'No changes yet.' : 'You can look around, but publishing is not set up yet (GITHUB_TOKEN secret).', canPublish ? '' : 'bad');
 }
 
+/* the eye: show or hide what was typed */
+function showPassword(on) {
+  $('password').type = on ? 'text' : 'password';
+  $('showpw').setAttribute('aria-pressed', String(on));
+  $('showpw').setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+}
+$('showpw').addEventListener('click', () => { showPassword($('password').type === 'password'); $('password').focus(); });
+
 $('login').addEventListener('submit', e => {
   e.preventDefault();
   password = $('password').value;
   $('password').value = '';
+  showPassword(false);
   $('loginmsg').textContent = 'Checking…';
   start();
 });
