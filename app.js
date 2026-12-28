@@ -42,11 +42,13 @@
   var menu = document.getElementById('menu');
   var jump = document.getElementById('jump');
   var credits = [];
+  var groups = [];
 
   K.categories.forEach(function (cat) {
     var link = el('a', null, cat.title);
     link.href = '#' + cat.id;
     jump.appendChild(link);
+    var rows = [];
 
     var card = el('section', 'card');
     card.id = cat.id;
@@ -83,6 +85,13 @@
     var list = el('ul', 'items');
     cat.items.forEach(function (it) {
       var li = el('li', 'item');
+      var isVeg = it.veg !== false;
+      var mark = el('span', 'mark ' + (isVeg ? 'veg' : 'nonveg'));
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', isVeg ? 'Vegetarian' : 'Non-vegetarian');
+      mark.title = isVeg ? 'Vegetarian' : 'Non-vegetarian';
+      li.appendChild(mark);
+      rows.push({ li: li, veg: isVeg, text: (it.name + ' ' + (it.note || '')).toLowerCase() });
       var name = el('span', 'name', it.name);
       if (it.note) {
         name.appendChild(document.createTextNode(' '));
@@ -100,6 +109,41 @@
     });
     card.appendChild(list);
     menu.appendChild(card);
+    groups.push({ card: card, link: link, rows: rows, title: cat.title.toLowerCase() });
+  });
+
+  /* ---- search box and veg / non-veg filters ---- */
+  var search = document.getElementById('search');
+  var filterBtns = document.querySelectorAll('.filter');
+  var empty = document.getElementById('empty');
+  var mode = 'all';
+
+  function apply() {
+    var words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var any = false;
+    groups.forEach(function (g) {
+      var shown = 0;
+      g.rows.forEach(function (r) {
+        var hay = r.text + ' ' + g.title;
+        var ok = (mode === 'all' || (mode === 'veg') === r.veg) &&
+          words.every(function (w) { return hay.indexOf(w) !== -1; });
+        r.li.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.card.hidden = !shown;
+      g.link.hidden = !shown;
+      if (shown) any = true;
+    });
+    empty.hidden = any;
+  }
+
+  search.addEventListener('input', apply);
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-filter');
+      filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
   });
 
   /* ---- photo credits ---- */

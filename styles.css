@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 128px; }
 body {
   margin: 0;
   background: var(--cream);
@@ -67,8 +67,51 @@ a { color: var(--green); }
 }
 
 /* ---------- category jump bar ---------- */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--green); }
+.tools {
+  display: flex; gap: 8px; align-items: center;
+  max-width: 760px; margin: 0 auto;
+  padding: 10px 12px 0;
+}
+.search {
+  flex: 1 1 auto; min-width: 0; height: 40px;
+  padding: 0 14px; border: 0; border-radius: 999px;
+  background: #fffdf6; color: var(--ink);
+  font: inherit; font-size: 16px;
+}
+.search:focus-visible, .filter:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.filters { display: flex; gap: 6px; flex: 0 0 auto; }
+.filter {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 40px; padding: 0 11px;
+  border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); color: #fff;
+  font: inherit; font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer;
+}
+.filter[aria-pressed="true"] { background: #fffdf6; color: var(--green-dark); }
+
+/* veg / non-veg symbols (as used on Indian food labels) */
+.mark {
+  flex: 0 0 auto; position: relative;
+  width: 15px; height: 15px;
+  border: 2px solid #1a8f3c; border-radius: 3px; background: #fff;
+}
+.mark::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 7px; height: 7px; border-radius: 50%; background: #1a8f3c;
+  transform: translate(-50%, -50%);
+}
+.mark.nonveg { border-color: #a5311c; }
+.mark.nonveg::after {
+  width: 0; height: 0; border-radius: 0; background: none;
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-bottom: 7px solid #a5311c;
+}
+.item .mark { align-self: flex-start; margin-top: 4px; margin-right: 2px; }
+[hidden] { display: none !important; }
+.empty { text-align: center; font-weight: 700; padding: 34px 16px 44px; margin: 0; }
+
 .jump {
-  position: sticky; top: 0; z-index: 10;
   display: flex; gap: 8px;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -166,4 +209,10 @@ a { color: var(--green); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+@media (max-width: 420px) {
+  .tools { gap: 6px; padding: 10px 10px 0; }
+  .search { padding: 0 12px; }
+  .filter { padding: 0 9px; font-size: 13px; }
+  .filters { gap: 4px; }
 }

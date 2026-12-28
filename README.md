@@ -24,6 +24,7 @@ Then open http://127.0.0.1:8094 (pass another port as an argument if needed).
 
 ## Common changes (all in `menu.js`)
 
+- **Veg / non-veg**: each dish has `veg: true` or `veg: false`; it sets the symbol and the filters.
 - **Change a price**: edit the `price` number of the dish.
 - **Add or remove a dish**: add or delete a `{ name: '...', price: 00 }` line.
 - **Add a photo**: save it in `media/`, set the category's `photo` and `alt`.

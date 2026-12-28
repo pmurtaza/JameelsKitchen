@@ -29,9 +29,20 @@
   <div id="contact" class="contact" hidden></div>
 </header>
 
-<nav class="jump" id="jump" aria-label="Menu categories"></nav>
+<div class="bar">
+  <div class="tools">
+    <input type="search" id="search" class="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off" enterkeyhint="search">
+    <div class="filters" role="group" aria-label="Filter dishes">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="veg" aria-pressed="false"><span class="mark veg" aria-hidden="true"></span>Veg</button>
+      <button type="button" class="filter" data-filter="nonveg" aria-pressed="false"><span class="mark nonveg" aria-hidden="true"></span>Non-veg</button>
+    </div>
+  </div>
+  <nav class="jump" id="jump" aria-label="Menu categories"></nav>
+</div>
 
 <main id="menu" class="menu"></main>
+<p id="empty" class="empty" hidden>No dishes match. Try another word or clear the filter.</p>
 
 <noscript><p class="noscript">This menu needs JavaScript to display.</p></noscript>
 
