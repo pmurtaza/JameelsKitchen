@@ -81,7 +81,7 @@ input[type="color"] { width: 48px; height: 44px; padding: 2px; border: 1.5px sol
 .rows { margin: 14px 0 0; padding: 0; list-style: none; }
 .row { padding: 10px 0; border-top: 1px solid var(--line); }
 .row-main { display: grid; grid-template-columns: 1fr 86px; gap: 8px; }
-.row-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.row-extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
 .row-tools { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
 .veg-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
 .veg-toggle button { min-height: 40px; padding: 0 12px; border: 0; background: #fff; font-weight: 800; font-size: 13.5px; color: var(--muted); }

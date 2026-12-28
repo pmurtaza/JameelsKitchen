@@ -15,7 +15,8 @@ const HEADER = `/*
  * but keep it valid JSON between "window.KITCHEN =" and the final ";".
  *
  * categories[].items[]: name, veg (true/false), price (rupees), optional note
- *   (small text beside the name) and priceNote (small text beside the price).
+ *   (small text beside the name), priceNote (small text beside the price) and
+ *   shelfLife (how long the dish keeps, e.g. "Same day", shown under the name).
  * categories[]: photo / video are paths inside media/ (video may also be an
  *   https link), alt describes the picture, credit is { text, url } for photos
  *   that are not your own (listed on credits.html) or null.
@@ -98,9 +99,10 @@ export function validateMenu(input) {
       const name = str(it && it.name, 80);
       const price = typeof (it && it.price) === 'number' ? it.price : Number(String(it && it.price).trim() || NaN);
       const item = { name, veg: !(it && it.veg === false), price };
-      const note = str(it && it.note, 40), priceNote = str(it && it.priceNote, 40);
+      const note = str(it && it.note, 40), priceNote = str(it && it.priceNote, 40), shelfLife = str(it && it.shelfLife, 40);
       if (note) item.note = note;
       if (priceNote) item.priceNote = priceNote;
+      if (shelfLife) item.shelfLife = shelfLife;
       if (!name) errors.push(label + ': dish ' + (ii + 1) + ' has no name.');
       else if (names.has(name.toLowerCase())) errors.push('"' + name + '" is on the menu twice. Dish names must be different.');
       names.add(name.toLowerCase());
